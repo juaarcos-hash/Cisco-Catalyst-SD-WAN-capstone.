@@ -131,9 +131,22 @@ Los scripts permiten generar informes técnicos en formato Excel, CSV y JSON, in
 - Registro cronológico de eventos.
 - Resultados y recomendaciones técnicas.
 
-### Evidencia disponible
 
-[Descargar informe Excel de failover físico MPLS](Informe_Capstone_failover.xlsx)
+### Evidencias experimentales
+
+Informes generados automáticamente mediante Python durante la validación funcional del 30 de noviembre de 2026.
+
+| Informe técnico | Evidencia |
+|---|---|
+| Inventario de infraestructura | [Descargar Excel](evidence/Infraestructura_SDWAN_v3_20261130.xlsx) |
+| Failover físico MPLS | [Descargar Excel](evidence/Failover_MPLS_v3_20261130.xlsx) |
+| Degradación SLA/AAR | [Descargar Excel](evidence/Degradacion_SLA_v3_20261130.xlsx) |
+| Evidencia histórica de failover | [Descargar Excel](Informe_Capstone_failover.xlsx) |
+
+[Consultar carpeta de evidencias](evidence/)
+
+Los informes incluyen resultados, telemetría, gráficos, eventos y recomendaciones técnicas.
+
 
 ## Instalación y ejecución
 
@@ -182,13 +195,46 @@ python scripts/sdwan_pruebas_informe.py sla
 
 Las pruebas que modifican enlaces deben ejecutarse exclusivamente en un laboratorio autorizado.
 
-## Estado de validación
 
-Las pruebas originales fueron realizadas en Cisco DevNet Sandbox SD-WAN 20.18.
+## Estado de validación funcional
 
-La versión refactorizada del repositorio cuenta con validación automática de sintaxis mediante GitHub Actions. Su revalidación funcional completa en el Sandbox permanece pendiente.
+La versión v3.0.0 fue revalidada funcionalmente el 30 de noviembre de 2026 en Cisco DevNet Sandbox SD-WAN 20.18.
 
-Los tiempos obtenidos mediante API REST corresponden a tiempos observados de detección y recuperación, no necesariamente a la duración exacta de interrupción del tráfico.
+El repositorio fue clonado directamente desde GitHub en un entorno Devbox limpio, demostrando la reproducibilidad de los procedimientos de automatización.
+
+| Validación | Resultado |
+|---|---|
+| Clonación desde GitHub | PASS |
+| Instalación de dependencias | PASS |
+| Validación de sintaxis Python | PASS |
+| Pruebas unitarias (3/3) | PASS |
+| Monitoreo BFD y SLA (24/24) | PASS |
+| Inventario de infraestructura | PASS |
+| Failover físico MPLS | PASS |
+| Degradación SLA/BFD | PASS |
+| Selección de transporte AAR | PASS |
+| Monitor SSH de transporte | PASS |
+| Generación de informes Excel | PASS |
+| Recuperación final BFD y SLA | PASS |
+
+### Resultados experimentales
+
+| Prueba | Detección API | Recuperación API | Resultado |
+|---|---:|---:|---|
+| Failover físico MPLS - Ensayo 1 | 3.041 s | 41.527 s | PASS |
+| Failover físico MPLS - Ensayo 2 | 3.006 s | 46.417 s | PASS |
+| Degradación SLA/BFD | 5.317 s | 7.390 s | PASS |
+
+Se verificó el cambio de transporte MPLS hacia Business Internet y su retorno automático tras la recuperación.
+
+La validación final confirmó 24 sesiones BFD evaluadas, 24 SLA PASS y 0 SLA FAIL.
+
+### Alcance de la validación
+
+Los tiempos registrados corresponden a detección y recuperación observadas mediante API REST, no necesariamente al tiempo exacto de interrupción del tráfico.
+
+La solución fue validada en un entorno de laboratorio virtual. No constituye una certificación para ambientes productivos.
+
 
 ## Tecnologías utilizadas
 
