@@ -1,0 +1,4 @@
+9 módulos Python: compilación OK
+3 pruebas unitarias de configuración: OK
+Excel histórico: copia idéntica al original
+Validación funcional en Sandbox: pendiente

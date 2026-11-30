@@ -1,0 +1,37 @@
+# Parámetros del laboratorio; nunca incluir credenciales.
+api:
+  cml_url: https://10.10.20.161
+  manager_url: https://10.10.20.90
+  verify_tls: false  # Exclusivamente Sandbox; en producción usar true.
+sites:
+  10.0.0.1: Santiago
+  10.0.0.2: Parral
+  10.0.0.3: Arica
+  10.0.0.4: Magallanes
+colors: [biz-internet, mpls]
+trial:
+  source: 10.0.0.1
+  destination: 10.0.0.2
+  source_edge: Edge1
+  destination_edge: Edge2
+  link_label: MPLS-Ethernet0/1<->Edge1-GigabitEthernet2
+  udp_port: 5201
+sla:
+  loss: 1
+  latency: 150
+  jitter: 30
+impairment:
+  enabled: true
+  bandwidth: 0
+  latency: 200
+  jitter: 40
+  loss: 5
+ping:
+  edge_ip: 192.168.1.1
+  username: admin
+  source_ip: 192.168.1.2
+  destination_ip: 192.168.2.2
+  vpn: 1
+  interface: GigabitEthernet3
+  poll_seconds: 1.5
+  trust_unknown_ssh_host: true  # Exclusivamente Sandbox.
