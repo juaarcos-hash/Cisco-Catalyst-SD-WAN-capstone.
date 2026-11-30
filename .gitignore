@@ -1,0 +1,30 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+
+# Evidencias generadas
+evidencia_*/
+evidencia_infraestructura_*/
+*.csv
+*.json
+*.xlsx
+*.log
+ejecucion_prueba.txt
+
+# Mantener ejemplos seleccionados
+!evidence/examples/
+!evidence/examples/**
+
+# IDE / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Evidencia histórica seleccionada
+!evidence/examples/failover/
+!evidence/examples/failover/Informe_Capstone_failover.xlsx
